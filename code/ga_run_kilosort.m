@@ -43,14 +43,18 @@ if(RUN_KILOSORT)
     end
     
     ops                 = recordingStruct.kilosort_params;
-    % preprocess data to create temp_wh.dat
-    % rez                 = preprocessDataSub(ops, NCHANRAW);
-    rez                 = preprocessDataSub(ops);
+    if ~isfile(fullfile(ops.root, 'rez.mat'))
+        % preprocess data to create temp_wh.dat
+        % rez                 = preprocessDataSub(ops, NCHANRAW);
+        rez                 = preprocessDataSub(ops);
+        
+        % time-reordering as a function of drift
+        rez                 = clusterSingleBatches(rez);
+        save(fullfile(ops.root, 'rez.mat'), 'rez', '-v7.3');
+    else
+        load(fullfile(ops.root, 'rez.mat'));
+    end
     
-    % time-reordering as a function of drift
-    rez                 = clusterSingleBatches(rez);
-    save(fullfile(ops.root, 'rez.mat'), 'rez', '-v7.3');
-   
     % main tracking and template matching algorithm
     rez                 = learnAndSolve8b(rez);
     
