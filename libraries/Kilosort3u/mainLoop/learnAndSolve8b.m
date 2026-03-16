@@ -1,16 +1,17 @@
 function rez = learnAndSolve8b(rez, iorder)
 % This is the main optimization. Takes the longest time and uses the GPU heavily.  
 
-Nbatches = rez.ops.Nbatch;
+% Nbatches = rez.ops.Nbatch;
 
-rng(iseed);
+%rng(iseed);
+% iseed = 1; rng(iseed);
 % if getOr(rez.ops, 'midpoint', 0)
 %     rez.iorig = randperm(Nbatches);
 % end
 % rez.istart = ceil(Nbatches/2); % this doesn't really matter anymore
 
 
-rez.iorig = iorder;
+% :qrez.iorig = iorder;
 
 rez     = learnTemplates(rez, rez.iorig);
 

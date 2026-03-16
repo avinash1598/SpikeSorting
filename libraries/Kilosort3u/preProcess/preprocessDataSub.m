@@ -1,4 +1,4 @@
-function rez = preprocessDataSub(ops)
+function rez = preprocessDataSub(ops, NCHANRAW)
 % this function takes an ops struct, which contains all the Kilosort2 settings and file paths
 % and creates a new binary file of preprocessed data, logging new variables into rez.
 % The following steps are applied:
@@ -19,7 +19,7 @@ ops.nt0min  = getOr(ops, 'nt0min', ceil(20 * ops.nt0/61)); % time sample where t
 
 NT       = ops.NT ; % number of timepoints per batch
 NchanTOT = ops.NchanTOT; % total number of channels in the raw binary file, including dead, auxiliary etc
-NchanRaw = ops.NchanRaw; % TODO: change ops.NchanRaw;
+NchanRaw = NCHANRAW; % ops.NchanRaw; % TODO: change ops.NchanRaw;
 
 bytes       = get_file_size(ops.fbinary); % size in bytes of raw binary
 nTimepoints = floor(bytes/NchanRaw/2); % number of total timepoints
@@ -122,6 +122,7 @@ rez.ops.Nbatch = Nbatch;
 rez.ops.NTbuff = NTbuff;
 rez.ops.chanMap = chanMap;
 
+rez.ops.NchanRaw = NCHANRAW;
 
 
 

@@ -44,6 +44,7 @@ if(RUN_KILOSORT)
     
     ops                 = recordingStruct.kilosort_params;
     % preprocess data to create temp_wh.dat
+    % rez                 = preprocessDataSub(ops, NCHANRAW);
     rez                 = preprocessDataSub(ops);
     
     % time-reordering as a function of drift

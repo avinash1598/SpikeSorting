@@ -124,8 +124,8 @@ recordingStruct.experiment_names{i}  = 'Confidence_BasicChar_3'; i = i+1;
 recordingStruct.experiment_names{i}  = 'Confidence_BasicChar_4'; i = i+1;
 %% 5. Kilosort parameters
 ops.fbinary                 = recordingStruct.dat_file_path;
-%ops.chanMap                 = '/media/data/share/users/Zoe/general_analysis/electrodeMaps/plexon_twins_32ch_50.mat';
-ops.chanMap                 = fullfile( electrodMap_folder, 'plexon_32ch_50_spatial_upsampled.mat'); %TODO: change '/media/data/share/users/Zoe/general_analysis/electrodeMaps/plexon_32ch_50_spatial_upsampled.mat';
+ops.chanMap                 = fullfile( electrodMap_folder, 'plexon_twins_32ch_50.mat'); %'/media/data/share/users/Zoe/general_analysis/electrodeMaps/plexon_twins_32ch_50.mat';
+% ops.chanMap                 = fullfile( electrodMap_folder, 'plexon_32ch_50_spatial_upsampled.mat'); %TODO: change '/media/data/share/users/Zoe/general_analysis/electrodeMaps/plexon_32ch_50_spatial_upsampled.mat';
 
 ops.fs                      = 40000;        % sampling rate (specific to PLEXON)
 ops.fshigh                  = 150;   % frequency for high pass filtering

@@ -5,6 +5,7 @@ cd('C:\Users\avinash1598\Desktop\General Analysis New\General Analysis New\code'
 
 VERSION                         = 1.0;
 BASEDIR = 'C:\Users\avinash1598\Desktop\General Analysis New\General Analysis New\';
+% NCHANRAW = 32;
 
 % add libraries & get folder locations to organize data
 [general_anal_folder, electrodMap_folder, configFile_folder, sorted_data_folder] = ga_add_libraries(BASEDIR);
